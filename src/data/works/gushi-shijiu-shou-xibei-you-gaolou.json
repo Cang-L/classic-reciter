@@ -1,0 +1,50 @@
+{
+  "id": "gushi-shijiu-shou-xibei-you-gaolou",
+  "title": "古诗十九首·西北有高楼",
+  "author": "无名氏",
+  "dynasty": "汉",
+  "segments": [
+    {
+      "id": "gushi-shijiu-shou-xibei-you-gaolou-s01",
+      "order": 1,
+      "text": "西北有高楼，上与浮云齐。"
+    },
+    {
+      "id": "gushi-shijiu-shou-xibei-you-gaolou-s02",
+      "order": 2,
+      "text": "交疏结绮窗，阿阁三重阶。"
+    },
+    {
+      "id": "gushi-shijiu-shou-xibei-you-gaolou-s03",
+      "order": 3,
+      "text": "上有弦歌声，音响一何悲！"
+    },
+    {
+      "id": "gushi-shijiu-shou-xibei-you-gaolou-s04",
+      "order": 4,
+      "text": "谁能为此曲？无乃杞梁妻。"
+    },
+    {
+      "id": "gushi-shijiu-shou-xibei-you-gaolou-s05",
+      "order": 5,
+      "text": "清商随风发，中曲正徘徊。"
+    },
+    {
+      "id": "gushi-shijiu-shou-xibei-you-gaolou-s06",
+      "order": 6,
+      "text": "一弹再三叹，慷慨有余哀。"
+    },
+    {
+      "id": "gushi-shijiu-shou-xibei-you-gaolou-s07",
+      "order": 7,
+      "text": "不惜歌者苦，但伤知音稀。"
+    },
+    {
+      "id": "gushi-shijiu-shou-xibei-you-gaolou-s08",
+      "order": 8,
+      "text": "愿为双鸿鹄，奋翅起高飞。"
+    }
+  ],
+  "annotations": [],
+  "trickyChars": []
+}
