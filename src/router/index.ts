@@ -1,20 +1,53 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import HomeView from '../views/HomeView.vue'
 import ReadingView from '../views/ReadingView.vue'
+import WorkListView from '../views/WorkListView.vue'
+import TestView from '../views/TestView.vue'
+
+export const routes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView,
+  },
+  {
+    path: '/read',
+    name: 'work-list',
+    component: WorkListView,
+    props: { mode: 'read' },
+  },
+  {
+    path: '/read/:id',
+    name: 'reading',
+    component: ReadingView,
+    props: true,
+  },
+  {
+    path: '/single-test',
+    name: 'single-test-select',
+    component: WorkListView,
+    props: { mode: 'single-test' },
+  },
+  {
+    path: '/single-test/:id',
+    name: 'single-test-run',
+    component: TestView,
+    props: (route) => ({
+      mode: 'single',
+      id: String(route.params.id),
+    }),
+  },
+  {
+    path: '/overall-test',
+    name: 'overall-test',
+    component: TestView,
+    props: { mode: 'overall' },
+  },
+]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
-    {
-      path: '/',
-      redirect: '/read/qinghua-wangguantang-jinianming',
-    },
-    {
-      path: '/read/:id',
-      name: 'reading',
-      component: ReadingView,
-      props: true,
-    },
-  ],
+  routes,
 })
 
 export default router
