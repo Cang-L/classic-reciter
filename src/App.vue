@@ -1,51 +1,39 @@
+<!-- src/App.vue -->
 <script setup lang="ts">
-import { works } from './data/works'
+import { RouterLink, RouterView } from 'vue-router'
 </script>
 
 <template>
-  <div class="layout">
-    <nav class="sidebar">
-      <RouterLink
-        v-for="work in works"
-        :key="work.id"
-        :to="{ name: 'reading', params: { id: work.id } }"
-      >
-        {{ work.author }}《{{ work.title }}》
-      </RouterLink>
-    </nav>
-
-    <main class="main">
-      <RouterView />
-    </main>
+  <div class="app">
+    <header class="app-header">
+      <RouterLink to="/" class="brand">大学语文背诵篇目</RouterLink>
+    </header>
+    <RouterView />
   </div>
 </template>
 
-<style scoped>
-.layout {
-  display: flex;
-  min-height: 100vh;
+<style>
+* {
+  box-sizing: border-box;
 }
 
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 260px;
-  padding: 20px;
-  border-right: 1px solid #eee;
+body {
+  margin: 0;
+  background: #f7f8fa;
+  color: #222;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
 }
 
-.sidebar a {
-  color: #333;
-  text-decoration: none;
+.app-header {
+  padding: 14px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
 }
 
-.sidebar a.router-link-active {
+.brand {
   color: #1677ff;
-  font-weight: 600;
-}
-
-.main {
-  flex: 1;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
 }
 </style>

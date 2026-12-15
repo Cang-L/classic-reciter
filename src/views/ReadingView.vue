@@ -15,11 +15,7 @@ const work = computed(() => getWorkById(props.id))
     </header>
 
     <section class="content">
-      <p
-        v-for="segment in work.segments"
-        :key="segment.id"
-        class="segment"
-      >
+      <p v-for="segment in work.segments" :key="segment.id" class="segment">
         {{ segment.text }}
       </p>
     </section>
