@@ -1,11 +1,13 @@
 <!-- src/App.vue -->
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
+
+const route = useRoute()
 </script>
 
 <template>
-  <div class="app">
-    <header class="app-header">
+  <div class="app" :class="{ 'app--inner-page': route.name !== 'home' }">
+    <header class=" app-header">
       <RouterLink to="/" class="brand">古文记诵——大学语文背诵篇目</RouterLink>
     </header>
     <RouterView />
@@ -51,5 +53,11 @@ body {
   font-size: 18px;
   font-weight: 700;
   text-decoration: none;
+}
+
+.app--inner-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #F6FAF7;
 }
 </style>
