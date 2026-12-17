@@ -6,7 +6,7 @@ import { RouterLink, RouterView } from 'vue-router'
 <template>
   <div class="app">
     <header class="app-header">
-      <RouterLink to="/" class="brand">大学语文背诵篇目</RouterLink>
+      <RouterLink to="/" class="brand">古文记诵——大学语文背诵篇目</RouterLink>
     </header>
     <RouterView />
   </div>
@@ -21,17 +21,33 @@ body {
   margin: 0;
   background: #f7f8fa;
   color: #222;
-  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-family: "Microsoft YaHei", "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  isolation: isolate;
+}
+
+/* 桌面端切换为另一张背景图 */
+@media (min-width: 768px) {
+  .app::before {
+    background-image: url('/asset/bg-desktop.webp');
+  }
 }
 
 .app-header {
   padding: 14px 24px;
   border-bottom: 1px solid #e5e7eb;
-  background: #fff;
+  background: rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
 }
 
 .brand {
-  color: #1677ff;
+  color: rgb(27, 67, 50);
   font-size: 18px;
   font-weight: 700;
   text-decoration: none;

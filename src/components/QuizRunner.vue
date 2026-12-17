@@ -21,6 +21,10 @@ const inputRef = ref<HTMLInputElement | null>(null)     // 输入框DOM引用，
 
 const current = computed(() => props.questions[currentIndex.value] ?? null) // 当前题目
 const total = computed(() => props.questions.length)                        // 总共题目
+const actionLabel = computed(() => {
+    if (!correct.value) return '提交'
+    return currentIndex.value === total.value - 1 ? '查看结果' : '下一题'
+})
 
 watch(
     () => props.questions,
@@ -65,6 +69,13 @@ function submit() {
     focusInput()
 }
 
+// 答对后按回车进入下一题或查看结果
+function handleEnter(event: KeyboardEvent) {
+    if (!correct.value || event.isComposing) return
+    event.preventDefault()
+    submit()
+}
+
 // 进入下一题
 function goNext() {
     if (currentIndex.value >= total.value - 1) {
@@ -83,7 +94,9 @@ function goNext() {
 <template>
     <section class="quiz-page">
         <header class="quiz-header">
-            <RouterLink to="/" class="back-link">返回首页</RouterLink>
+            <RouterLink to="/" class="back-link" aria-label="返回首页" title="返回首页">
+                <span class="icon icon--home" aria-hidden="true"></span>
+            </RouterLink>
             <h1>{{ title }}</h1>
         </header>
 
@@ -104,10 +117,11 @@ function goNext() {
             </p>
 
             <form class="answer-form" @submit.prevent="submit">
-                <input ref="inputRef" v-model="inputValue" type="text" :disabled="correct" placeholder="输入缺失的句子"
-                    autocomplete="off" />
-                <button type="submit">
-                    {{ correct ? (currentIndex === total - 1 ? '查看结果' : '下一题') : '提交' }}
+                <input ref="inputRef" v-model="inputValue" type="text" :readonly="correct" placeholder="输入缺失的句子"
+                    autocomplete="off" @keydown.enter="handleEnter" />
+                <button type="submit" :aria-label="actionLabel" :title="actionLabel">
+                    <span class="icon icon--action" :class="correct ? 'icon--next' : 'icon--check'"
+                        aria-hidden="true"></span>
                 </button>
             </form>
 
@@ -133,7 +147,6 @@ function goNext() {
 
             <div class="actions">
                 <button type="button" @click="emit('restart')">重新测试</button>
-                <RouterLink to="/">返回首页</RouterLink>
             </div>
         </template>
     </section>
@@ -152,8 +165,51 @@ function goNext() {
 }
 
 .back-link {
-    color: #1677ff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    color: rgb(27, 67, 50);
     text-decoration: none;
+}
+
+.back-link:hover {
+    color: rgb(64, 145, 108);
+}
+
+.icon {
+    display: block;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.icon--home {
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: url('/house-circle-soft-shadow.svg');
+    mask-image: url('/house-circle-soft-shadow.svg');
+}
+
+.icon--action {
+    width: var(--control-height);
+    height: var(--control-height);
+}
+
+.icon--next {
+    -webkit-mask-image: url('/arrow-sign-pointing-right.svg');
+    mask-image: url('/arrow-sign-pointing-right.svg');
+}
+
+.icon--check {
+    -webkit-mask-image: url('/geometric-tick-check.svg');
+    mask-image: url('/geometric-tick-check.svg');
 }
 
 .progress,
@@ -171,8 +227,8 @@ function goNext() {
     display: inline-block;
     min-width: 6em;
     padding: 0 0.35em;
-    border-bottom: 2px solid #1677ff;
-    color: #1677ff;
+    border-bottom: 2px solid rgb(27, 67, 50);
+    color: rgb(27, 67, 50);
     text-align: center;
 }
 
@@ -182,33 +238,67 @@ function goNext() {
 }
 
 .answer-form {
+    --control-height: 44px;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
 }
 
 .answer-form input {
     flex: 1 1 280px;
+    height: var(--control-height);
     padding: 10px 12px;
+    box-sizing: border-box;
     font-size: 16px;
     border: 1px solid #ccc;
-    border-radius: 6px;
+    border-radius: 20px;
+}
+
+.answer-form input:read-only {
+    color: #666;
+    background: #f5f5f5;
 }
 
 .answer-form button,
 .actions button {
-    padding: 10px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 16px;
     border: none;
-    border-radius: 6px;
-    background: #1677ff;
-    color: #fff;
     cursor: pointer;
 }
 
-.answer-form button:hover,
+.answer-form button {
+    flex: 0 0 var(--control-height);
+    width: var(--control-height);
+    height: var(--control-height);
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgb(27, 67, 50);
+}
+
+.answer-form button:hover {
+    background: transparent;
+    color: rgb(64, 145, 108);
+}
+
+.answer-form button:focus-visible {
+    outline: 2px solid rgb(27, 67, 50);
+    outline-offset: 2px;
+}
+
+.actions button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: rgb(27, 67, 50);
+    color: #fff;
+}
+
 .actions button:hover {
-    background: #0958d9;
+    background: rgb(64, 145, 108);
 }
 
 .error {
