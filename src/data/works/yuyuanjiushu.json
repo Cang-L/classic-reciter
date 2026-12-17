@@ -7,111 +7,106 @@
     {
       "id": "yuyuanjiushu-s01",
       "order": 1,
-      "text": "夫文尚矣！"
+      "text": "夫文尚矣！三才各有文，天之文，三光首之；"
     },
     {
       "id": "yuyuanjiushu-s02",
       "order": 2,
-      "text": "三才各有文，天之文，三光首之；"
-    },
-        {
-      "id": "yuyuanjiushu-s03",
-      "order": 3,
       "text": "地之文，五材首之；"
     },
-        {
+    {
+      "id": "yuyuanjiushu-s03",
+      "order": 3,
+      "text": "人之文，六经首之。"
+    },
+    {
       "id": "yuyuanjiushu-s04",
       "order": 4,
-      "text": "人之文，六经首之。"
+      "text": "就六经言，《诗》又首之。"
     },
     {
       "id": "yuyuanjiushu-s05",
       "order": 5,
-      "text": "就六经言，《诗》又首之。"
+      "text": "何者？圣人感人心而天下和平。"
     },
     {
       "id": "yuyuanjiushu-s06",
       "order": 6,
-      "text": "何者？圣人感人心而天下和平。"
+      "text": "感人心者，莫先乎情，莫始乎言，莫切乎声，莫深乎义。"
     },
     {
       "id": "yuyuanjiushu-s07",
       "order": 7,
-      "text": "感人心者，莫先乎情，莫始乎言，莫切乎声，莫深乎义。"
+      "text": "诗者，根情、苗言、华声、实义。"
     },
     {
       "id": "yuyuanjiushu-s08",
       "order": 8,
-      "text": "诗者，根情、苗言、华声、实义。"
+      "text": "上自圣贤，下至愚騃，微及豚鱼，幽及鬼神；"
     },
     {
       "id": "yuyuanjiushu-s09",
       "order": 9,
-      "text": "上自圣贤，下至愚騃，微及豚鱼，幽及鬼神；"
+      "text": "群分而气同，形异而情一；"
     },
     {
       "id": "yuyuanjiushu-s10",
       "order": 10,
-      "text": "群分而气同，形异而情一；"
+      "text": "未有声入而不应，情交而不感者。"
     },
     {
       "id": "yuyuanjiushu-s11",
       "order": 11,
-      "text": "未有声入而不应，情交而不感者。"
+      "text": "圣人知其然，因其言，经之以六义；"
     },
     {
       "id": "yuyuanjiushu-s12",
       "order": 12,
-      "text": "圣人知其然，因其言，经之以六义；"
+      "text": "缘其声，纬之以五音。"
     },
     {
       "id": "yuyuanjiushu-s13",
       "order": 13,
-      "text": "缘其声，纬之以五音。"
+      "text": "音有韵，义有类；"
     },
     {
       "id": "yuyuanjiushu-s14",
       "order": 14,
-      "text": "音有韵，义有类；"
+      "text": "韵协则言顺，言顺则声易入。"
     },
     {
       "id": "yuyuanjiushu-s15",
       "order": 15,
-      "text": "韵协则言顺，言顺则声易入。"
+      "text": "类举则情见，情见则感易交。"
     },
     {
       "id": "yuyuanjiushu-s16",
       "order": 16,
-      "text": "类举则情见，情见则感易交。"
+      "text": "于是乎孕大含深，贯微洞密，上下通而一气泰，忧乐合而百志熙。"
     },
     {
       "id": "yuyuanjiushu-s17",
       "order": 17,
-      "text": "于是乎孕大含深，贯微洞密，上下通而一气泰，忧乐合而百志熙。"
+      "text": "五帝三皇所以直道而行，垂拱而理者，揭此以为大柄，决此以为大窦也。"
     },
     {
       "id": "yuyuanjiushu-s18",
       "order": 18,
-      "text": "五帝三皇所以直道而行，垂拱而理者，揭此以为大柄，决此以为大窦也。"
+      "text": "故闻“元首明，股肱良”之歌，则知虞道昌矣。"
     },
     {
       "id": "yuyuanjiushu-s19",
       "order": 19,
-      "text": "故闻“元首明，股肱良”之歌，则知虞道昌矣。"
+      "text": "闻五子洛汭之歌，则知夏政荒矣。"
     },
     {
       "id": "yuyuanjiushu-s20",
       "order": 20,
-      "text": "闻五子洛汭之歌，则知夏政荒矣。"
+      "text": "言者无罪，闻者足戒。"
     },
     {
       "id": "yuyuanjiushu-s21",
       "order": 21,
-      "text": "言者无罪，闻者足戒。"
-    },
-    {
-      "id": "yuyuanjiushu-s22",
-      "order": 22,
       "text": "言者闻者,莫不两尽其心焉。"
     }
   ],

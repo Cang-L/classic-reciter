@@ -1,7 +1,5 @@
 <template>
     <main class="home">
-        <h1>大学语文背诵篇目</h1>
-
         <div class="entries">
             <RouterLink class="entry" to="/read">
                 <strong>浏览原文</strong>
@@ -19,16 +17,38 @@
 </template>
 
 <style scoped>
+/* HomeView.vue */
+:global(.app:has(.home)) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+:global(.app:has(.home) > .app-header) {
+    flex-shrink: 0;
+}
+
 .home {
+    flex: 1;
+    width: 100%;
     max-width: 860px;
     margin: 0 auto;
     padding: 56px 20px;
-    text-align: center;
+    text-align: center;  
 }
 
-.home h1 {
-    margin: 0;
-    font-size: 32px;
+/* 只在 HomeView 挂载时显示背景 */
+.home::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: url('/asset/bg-mobile.webp');
 }
 
 .entries {
@@ -44,24 +64,39 @@
     gap: 10px;
     padding: 28px 20px;
     border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    background: #fff;
+    border-radius: 20px;
     color: #222;
     text-decoration: none;
+    /*毛玻璃*/
+    background: rgba(255, 255, 255, .7);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
 }
 
 .entry:hover {
-    border-color: #1677ff;
-    color: #1677ff;
+    border-color: rgb(27, 67, 50);
+    color: rgb(27, 67, 50);
 }
 
 .entry strong {
     font-size: 20px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+    .home {
+        display: flex;
+        flex-direction: column;
+    }
     .entries {
         grid-template-columns: 1fr;
+        margin-top: auto;
+        padding-top: 36px;
+    }
+}
+
+@media (min-width: 768px) {
+    .home::before {
+        background-image: url('/asset/bg-desktop.webp');
     }
 }
 </style>

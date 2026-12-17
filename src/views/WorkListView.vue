@@ -8,7 +8,9 @@ const props = defineProps<{
 
 <template>
     <section class="work-list-page">
-        <RouterLink to="/" class="back-link">返回首页</RouterLink>
+        <RouterLink to="/" class="back-link" aria-label="返回首页" title="返回首页">
+            <span class="back-icon" aria-hidden="true"></span>
+        </RouterLink>
 
         <h1>{{ props.mode === 'read' ? '浏览原文' : '背诵检测' }}</h1>
         <p class="tip">
@@ -36,8 +38,27 @@ const props = defineProps<{
 }
 
 .back-link {
-    color: #1677ff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: rgb(27, 67, 50);
     text-decoration: none;
+}
+
+.back-link:hover {
+    color: rgb(64, 145, 108);
+}
+
+.back-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+
+    -webkit-mask: url('/house-circle-soft-shadow.svg') center / contain no-repeat;
+    mask: url('/house-circle-soft-shadow.svg') center / contain no-repeat;
 }
 
 .tip {
@@ -65,7 +86,7 @@ const props = defineProps<{
 }
 
 .work-list a:hover {
-    color: #1677ff;
+    color: rgb(64, 145, 108);
 }
 
 .work-title {
@@ -73,7 +94,7 @@ const props = defineProps<{
 }
 
 .work-meta {
-    color: #888;
+    color: rgb(27, 67, 50);
     font-size: 14px;
 }
 </style>
