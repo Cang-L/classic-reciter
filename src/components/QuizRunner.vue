@@ -6,6 +6,7 @@ import { normalizeAnswer } from '../utils/quiz'
 const props = defineProps<{
     title: string
     questions: QuizQuestion[]
+    mode: 'single' | 'overall'
 }>()
 
 const emit = defineEmits<{
@@ -26,6 +27,11 @@ const actionLabel = computed(() => {
     return currentIndex.value === total.value - 1 ? '查看结果' : '下一题'
 })
 
+const results = ref<boolean[]>([])  // 记录结果是否正确
+const correctCount = computed(() => results.value.filter(Boolean).length)
+
+const showHint = ref(false) //展示提示
+
 watch(
     () => props.questions,
     () => {
@@ -34,6 +40,8 @@ watch(
         errorMessage.value = ''
         correct.value = false
         finished.value = false
+        showHint.value = false
+        results.value = []      // 清空结果
     },
 )       // 父组件重新生成题目时，组件自动重置到第一题
 
@@ -52,12 +60,21 @@ function submit() {
         return
     }
 
-    if (!inputValue.value.trim()) {
+    const userAnswer = normalizeAnswer(inputValue.value)
+    if (!userAnswer) {
         errorMessage.value = '输入不能为空'
         return
     }
 
-    if (normalizeAnswer(inputValue.value) === normalizeAnswer(question.answer)) {
+    const isCorrect = userAnswer === normalizeAnswer(question.answer)
+    // 模拟测试中记录对错后自动进入下一题
+    if (props.mode === 'overall') {
+        results.value[currentIndex.value] = isCorrect
+        goNext()
+        return
+    }
+
+    if (isCorrect) {
         correct.value = true
         errorMessage.value = ''
         return
@@ -78,6 +95,8 @@ function handleEnter(event: KeyboardEvent) {
 
 // 进入下一题
 function goNext() {
+    showHint.value = false
+
     if (currentIndex.value >= total.value - 1) {
         finished.value = true
         return
@@ -89,6 +108,13 @@ function goNext() {
     correct.value = false
     focusInput()
 }
+
+function toggleHint() {
+    showHint.value = !showHint.value
+}   // 点击灯泡图标切换提示卡片
+function closeHint() {
+    showHint.value = false
+}   // 关闭提示
 </script>
 
 <template>
@@ -131,6 +157,10 @@ function goNext() {
 
         <template v-else-if="finished">
             <h2>测试完成</h2>
+            <p v-if="props.mode === 'overall'" class="result-score">
+                答对 {{ correctCount }} 题 / 共 {{ questions.length }} 题
+            </p>
+
             <p class="result-tip">答案如下：</p>
 
             <ol class="result-list">
@@ -140,7 +170,9 @@ function goNext() {
                     </p>
 
                     <p class="result-sentence">
-                        {{ question.before }}<mark>{{ question.answer }}</mark>{{ question.after }}
+                        {{ question.before }}<mark :class="{ 'mark--wrong': results[index] === false }">{{
+                            question.answer
+                        }}</mark>{{ question.after }}
                     </p>
                 </li>
             </ol>
@@ -149,6 +181,20 @@ function goNext() {
                 <button type="button" @click="emit('restart')">重新测试</button>
             </div>
         </template>
+
+        <!-- 点击提示卡片之外的空白处关闭卡片 -->
+        <div v-if="showHint && current" class="hint-overlay" @click.self="closeHint"></div>
+
+        <!-- 提示卡片在上，灯泡图标在下 -->
+        <div v-if="props.mode === 'single' && current && !finished" class="hint-bar">
+            <div v-if="showHint && current" class="hint-card" role="dialog" aria-label="提示">
+                <p class="hint-answer">{{ current.answer }}</p>
+            </div>
+            <button type="button" class="hint-button" :aria-label="showHint ? '关闭提示' : '提示'"
+                :title="showHint ? '关闭提示' : '提示'" :aria-expanded="showHint" @click="toggleHint">
+                <span class="icon icon--hint" aria-hidden="true"></span>
+            </button>
+        </div>
     </section>
 </template>
 
@@ -212,6 +258,13 @@ function goNext() {
     mask-image: url('/geometric-tick-check.svg');
 }
 
+.icon--hint {
+    width: 32px;
+    height: 32px;
+    -webkit-mask-image: url('/cartoon-lightbulb-circle.svg');
+    mask-image: url('/cartoon-lightbulb-circle.svg');
+}
+
 .progress,
 .source {
     color: #666;
@@ -227,8 +280,8 @@ function goNext() {
     display: inline-block;
     min-width: 6em;
     padding: 0 0.35em;
-    border-bottom: 2px solid rgb(27, 67, 50);
-    color: rgb(27, 67, 50);
+    border-bottom: 2px solid rgb(31, 111, 84);
+    color: rgb(31, 111, 84);
     text-align: center;
 }
 
@@ -326,9 +379,21 @@ function goNext() {
     margin-top: 2px;
 }
 
+.result-score {
+    margin: 16px 0 24px;
+    font-size: 20px;
+    font-weight: 600;
+    color: rgb(27, 67, 50);
+}
+
 mark {
     padding: 0 2px;
     background: #fff1b8;
+}
+
+mark.mark--wrong {
+    color: #cf1322;
+    background: #ffe2e2;
 }
 
 .actions {
@@ -336,5 +401,78 @@ mark {
     align-items: center;
     gap: 16px;
     margin-top: 24px;
+}
+
+.hint-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    z-index: 101;
+    display: flex;
+    justify-content: center;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.hint-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    background: transparent;
+    color: rgb(27, 67, 50);
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.hint-button:hover {
+    color: rgb(64, 145, 108);
+}
+
+.hint-button:focus-visible {
+    outline: 2px solid rgb(27, 67, 50);
+    outline-offset: 2px;
+}
+
+.hint-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: transparent;
+}
+
+.hint-card {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    z-index: 1;
+    width: min(420px, calc(100vw - 40px));
+    min-width: 0;
+    padding: 18px 16px;
+    border-radius: 20px;
+    text-align: center;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, .7);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    transform: translateX(-50%);
+    pointer-events: auto;
+    border: 1px solid rgba(27, 67, 50, 0.12);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+        0 8px 24px rgba(27, 67, 50, 0.06);
+}
+
+.hint-answer {
+    color: rgb(27, 67, 50);
+    margin: 0;
+    font-size: 20px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+    word-break: normal;
 }
 </style>

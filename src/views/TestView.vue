@@ -43,5 +43,5 @@ const runnerKey = computed(() => `${props.mode}:${props.id ?? ''}:${round.value}
 </script>
 
 <template>
-    <QuizRunner :key="runnerKey" :title="title" :questions="questions" @restart="restart" />
+    <QuizRunner :key="runnerKey" :title="title" :questions="questions" :mode="props.mode" @restart="restart" />
 </template>
