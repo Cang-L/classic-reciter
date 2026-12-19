@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { getWorkById } from '../data/works'
+import PageHeaderNav from '../components/PageHeaderNav.vue'
 
 const props = defineProps<{ id: string }>()
 
@@ -9,9 +10,7 @@ const work = computed(() => getWorkById(props.id))
 
 <template>
   <div class="reading-page">
-    <RouterLink to="/" class="back-link" aria-label="返回首页" title="返回首页">
-      <span class="back-icon" aria-hidden="true"></span>
-    </RouterLink>
+    <PageHeaderNav class="reading-nav" />
     <article v-if="work" class="reader">
       <header class="reader-header">
         <h1>{{ work.title }}</h1>
@@ -34,29 +33,8 @@ const work = computed(() => getWorkById(props.id))
   padding: 32px 20px;
 }
 
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin-bottom: 16px;
-  color: rgb(27, 67, 50);
-  text-decoration: none;
-}
-
-.back-link:hover {
-  color: rgb(64, 145, 108);
-}
-
-.back-icon {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background-color: currentColor;
-
-  -webkit-mask: url('/house-circle-soft-shadow.svg') center / contain no-repeat;
-  mask: url('/house-circle-soft-shadow.svg') center / contain no-repeat;
+.reading-nav {
+    margin-bottom: 16px;
 }
 
 .reader {

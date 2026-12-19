@@ -1,7 +1,25 @@
-# classical-reciter
-Our assignment of Front-end Development in Nankai University.
-## Upcoming features:
-1. Sign in & Sign up
-2. Identify characters by options
-3. Display articles and their translations into Chinese
-4. Add new articles
+# classic-reciter  
+
+本项目是我们在《前端开发实训》的课程报告，基于 Vue3 + Vite + TypeScript 构建。
+
+提供古文浏览、上下句填空、单篇检测与多篇测试等功能，适合本学期大学语文背诵篇目的背诵与检测。
+
+## 在线体验  
+
+GitHub Pages: https://cang-l.github.io/classic-reciter/  
+
+## 功能介绍 
+
+- 查看背诵篇目的原文
+- 在“背诵检测”里，选择一篇课文上下句填空
+- 在“模拟测试”里，随机选取30道题目测试
+- 背诵检测时，点击屏幕下方的灯泡图标会展示答案
+- 模拟测试时，没有提示，题目做完后显示作答情况
+- 收藏：测试时以及作答结束后，点击星星图标，可把句子加入收藏夹
+- 收藏夹：展示收藏的句子
+
+## 致谢  
+
+- Koboyo（ https://koboyo.com/icons ）提供的好看的图标
+- 试用并提供许多宝贵建议的同学
+- 提供艺术指导与背景图片、在诸多方面提供支持的几位朋友(ﾉ≧∀≦)ﾉ
