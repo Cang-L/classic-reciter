@@ -414,7 +414,6 @@ mark.mark--wrong {
 }
 
 .hint-control {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;

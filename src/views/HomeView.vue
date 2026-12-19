@@ -13,6 +13,12 @@
                 <strong>模拟测试</strong>
             </RouterLink>
         </div>
+
+        <footer class="home-footer">
+            <RouterLink to="/favorites" class="home-favorite" aria-label="收藏夹" title="收藏夹">
+                <span class="home-favorite__icon" aria-hidden="true"></span>
+            </RouterLink>
+        </footer>
     </main>
 </template>
 
@@ -30,12 +36,67 @@
 }
 
 .home {
+    display: flex;
+    flex-direction: column;
     flex: 1;
     width: 100%;
     max-width: 860px;
     margin: 0 auto;
     padding: 56px 20px;
-    text-align: center;  
+    text-align: center;
+}
+
+.home-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 48px;
+}
+
+.home-favorite {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+        0 6px 20px rgba(27, 67, 50, 0.12);
+    color: rgb(27, 67, 50);
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.home-favorite:hover {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+        0 8px 24px rgba(27, 67, 50, 0.16);
+    color: rgb(64, 145, 108);
+    transform: translateY(-1px);
+}
+
+.home-favorite:focus-visible {
+    outline: 2px solid rgb(27, 67, 50);
+    outline-offset: 2px;
+    border-radius: 50%;
+}
+
+.home-favorite__icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+    background-color: currentColor;
+    -webkit-mask: url('/star-circle-soft-shadow.svg') center / contain no-repeat;
+    mask: url('/star-circle-soft-shadow.svg') center / contain no-repeat;
 }
 
 /* 只在 HomeView 挂载时显示背景 */
@@ -87,10 +148,16 @@
         display: flex;
         flex-direction: column;
     }
+
     .entries {
         grid-template-columns: 1fr;
         margin-top: auto;
         padding-top: 36px;
+    }
+
+    .home-footer {
+        margin-top: 24px;
+        padding-top: 0;
     }
 }
 
