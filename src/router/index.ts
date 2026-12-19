@@ -3,6 +3,7 @@ import HomeView from '../views/HomeView.vue'
 import ReadingView from '../views/ReadingView.vue'
 import WorkListView from '../views/WorkListView.vue'
 import TestView from '../views/TestView.vue'
+import FavoritesView from '../views/FavoritesView.vue'
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -42,6 +43,11 @@ export const routes: RouteRecordRaw[] = [
     name: 'overall-test',
     component: TestView,
     props: { mode: 'overall' },
+  },
+  {
+    path: '/favorites',
+    name: 'favorites',
+    component: FavoritesView,
   },
 ]
 

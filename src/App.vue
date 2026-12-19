@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: #f7f8fa;
   color: #222;
-  font-family: "Microsoft YaHei", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-family: "Source Han Sans", "Microsoft YaHei", "Noto Serif SC", "Songti SC", "SimSun", serif;
 }
 
 .app {

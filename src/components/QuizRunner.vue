@@ -2,6 +2,8 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import type { QuizQuestion } from '../types/quiz'
 import { normalizeAnswer } from '../utils/quiz'
+import FavoriteButton from './FavoriteButton.vue'
+import PageHeaderNav from './PageHeaderNav.vue'
 
 const props = defineProps<{
     title: string
@@ -120,11 +122,10 @@ function closeHint() {
 <template>
     <section class="quiz-page">
         <header class="quiz-header">
-            <RouterLink to="/" class="back-link" aria-label="返回首页" title="返回首页">
-                <span class="icon icon--home" aria-hidden="true"></span>
-            </RouterLink>
+            <PageHeaderNav :show-favorite="props.mode !== 'overall' || finished" />
             <h1>{{ title }}</h1>
         </header>
+        <!-- 在模拟测试时关闭收藏夹入口 -->
 
         <p v-if="!questions.length" class="empty">暂无测试内容</p>
 
@@ -169,11 +170,15 @@ function closeHint() {
                         {{ question.workAuthor }} 《{{ question.workTitle }}》
                     </p>
 
-                    <p class="result-sentence">
-                        {{ question.before }}<mark :class="{ 'mark--wrong': results[index] === false }">{{
-                            question.answer
-                        }}</mark>{{ question.after }}
-                    </p>
+                    <div class="result-sentence">
+                        <FavoriteButton :question="question" />
+
+                        <p class="result-text">
+                            {{ question.before }}<mark :class="{ 'mark--wrong': results[index] === false }">
+                                {{ question.answer }}
+                            </mark>{{ question.after }}
+                        </p>
+                    </div>
                 </li>
             </ol>
 
@@ -182,18 +187,21 @@ function closeHint() {
             </div>
         </template>
 
-        <!-- 点击提示卡片之外的空白处关闭卡片 -->
         <div v-if="showHint && current" class="hint-overlay" @click.self="closeHint"></div>
 
-        <!-- 提示卡片在上，灯泡图标在下 -->
-        <div v-if="props.mode === 'single' && current && !finished" class="hint-bar">
-            <div v-if="showHint && current" class="hint-card" role="dialog" aria-label="提示">
-                <p class="hint-answer">{{ current.answer }}</p>
+        <div v-if="current && !finished" class="bottom-bar">
+            <div v-if="props.mode === 'single'" class="hint-control">
+                <div v-if="showHint && current" class="hint-card" role="dialog" aria-label="提示">
+                    <p class="hint-answer">{{ current.answer }}</p>
+                </div>
+
+                <button type="button" class="hint-button" :aria-label="showHint ? '关闭提示' : '提示'"
+                    :title="showHint ? '关闭提示' : '提示'" :aria-expanded="showHint" @click="toggleHint">
+                    <span class="icon icon--hint" aria-hidden="true"></span>
+                </button>
             </div>
-            <button type="button" class="hint-button" :aria-label="showHint ? '关闭提示' : '提示'"
-                :title="showHint ? '关闭提示' : '提示'" :aria-expanded="showHint" @click="toggleHint">
-                <span class="icon icon--hint" aria-hidden="true"></span>
-            </button>
+
+            <FavoriteButton :question="current" large />
         </div>
     </section>
 </template>
@@ -210,21 +218,6 @@ function closeHint() {
     margin: 16px 0 24px;
 }
 
-.back-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    color: rgb(27, 67, 50);
-    text-decoration: none;
-}
-
-.back-link:hover {
-    color: rgb(64, 145, 108);
-}
-
 .icon {
     display: block;
     background-color: currentColor;
@@ -234,13 +227,6 @@ function closeHint() {
     mask-position: center;
     -webkit-mask-size: contain;
     mask-size: contain;
-}
-
-.icon--home {
-    width: 100%;
-    height: 100%;
-    -webkit-mask-image: url('/house-circle-soft-shadow.svg');
-    mask-image: url('/house-circle-soft-shadow.svg');
 }
 
 .icon--action {
@@ -311,6 +297,17 @@ function closeHint() {
 .answer-form input:read-only {
     color: #666;
     background: #f5f5f5;
+}
+
+.result-sentence {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.result-text {
+    margin: 0;
 }
 
 .answer-form button,
@@ -403,15 +400,24 @@ mark.mark--wrong {
     margin-top: 24px;
 }
 
-.hint-bar {
+.bottom-bar {
     position: fixed;
     left: 50%;
     bottom: 20px;
     z-index: 101;
     display: flex;
+    align-items: center;
     justify-content: center;
+    gap: 8px;
     transform: translateX(-50%);
     pointer-events: none;
+}
+
+.hint-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .hint-button {
