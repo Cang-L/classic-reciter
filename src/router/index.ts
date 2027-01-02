@@ -4,6 +4,7 @@ import ReadingView from '../views/ReadingView.vue'
 import WorkListView from '../views/WorkListView.vue'
 import TestView from '../views/TestView.vue'
 import FavoritesView from '../views/FavoritesView.vue'
+import OverallWorksheetView from '../views/OverallWorksheetView.vue'
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -48,6 +49,11 @@ export const routes: RouteRecordRaw[] = [
     path: '/favorites',
     name: 'favorites',
     component: FavoritesView,
+  },
+  {
+    path: '/overall-worksheet',
+    name: 'overall-worksheet',
+    component: OverallWorksheetView,
   },
 ]
 

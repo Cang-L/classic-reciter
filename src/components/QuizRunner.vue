@@ -144,8 +144,9 @@ function closeHint() {
             </p>
 
             <form class="answer-form" @submit.prevent="submit">
-                <input ref="inputRef" v-model="inputValue" type="text" :readonly="correct" placeholder="输入缺失的句子"
-                    autocomplete="off" @keydown.enter="handleEnter" />
+                <input ref="inputRef" id="quiz-answer-input" name="answer" v-model="inputValue" type="text"
+                    :readonly="correct" placeholder="输入缺失的句子" autocomplete="off" aria-label="输入缺失的句子"
+                    @keydown.enter="handleEnter" />
                 <button type="submit" :aria-label="actionLabel" :title="actionLabel">
                     <span class="icon icon--action" :class="correct ? 'icon--next' : 'icon--check'"
                         aria-hidden="true"></span>
